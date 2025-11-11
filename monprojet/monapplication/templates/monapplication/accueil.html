@@ -1,0 +1,62 @@
+{% extends 'monapplication/base.html' %}
+
+{% block title %}Accueil - MaBoutique{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="text-align: center;">
+        <h1 class="card-title">Bienvenue sur MaBoutique</h1>
+        <p>Votre destination pour des produits de qualité</p>
+    </div>
+    
+    <div style="text-align: center; padding: 2rem;">
+        <h2 style="color: #667eea; margin-bottom: 2rem;">Découvrez nos produits</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 10px;">
+                <h3>Large choix</h3>
+                <p>Des produits dans toutes les catégories</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 2rem; border-radius: 10px;">
+                <h3>Livraison rapide</h3>
+                <p>Expédition sous 24h</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 2rem; border-radius: 10px;">
+                <h3>Paiement sécurisé</h3>
+                <p>Transactions 100% sécurisées</p>
+            </div>
+        </div>
+
+        <a href="{% url 'monapplication:liste_produits' %}" 
+           style="display: inline-block; background: #667eea; color: white; padding: 1rem 2rem; text-decoration: none; border-radius: 5px; font-size: 1.1rem; transition: transform 0.3s;">
+            Voir tous les produits →
+        </a>
+    </div>
+</div>
+
+{% if produits_recents %}
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Produits récents</h2>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        {% for produit in produits_recents %}
+        <div style="background: white; border: 1px solid #e9ecef; border-radius: 8px; padding: 1rem; transition: transform 0.3s;">
+            <h4 style="color: #667eea; margin-bottom: 0.5rem;">{{ produit.nom }}</h4>
+            <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 1rem;">{{ produit.get_categorie_display }}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: #28a745;">{{ produit.prix }} €</strong>
+                <a href="{% url 'monapplication:detail_produit' produit.pk %}" 
+                   style="color: #667eea; text-decoration: none; font-size: 0.9rem;">
+                    Voir →
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

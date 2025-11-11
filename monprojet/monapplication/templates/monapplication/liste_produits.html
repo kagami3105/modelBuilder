@@ -1,0 +1,96 @@
+{% extends 'monapplication/base.html' %}
+
+{% block title %}Liste des Produits - MaBoutique{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title">Liste des Produits</h1>
+        <p>Découvrez tous nos produits disponibles</p>
+    </div>
+    
+    {% if produits %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th>Disponible</th>
+                    <th>Date Création</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in produits %}
+                <tr>
+                    <td>
+                        <strong>{{ produit.nom }}</strong>
+                        {% if produit.description %}
+                        <br><small class="text-muted">{{ produit.description|truncatewords:10 }}</small>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge badge-primary">{{ produit.get_categorie_display }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ produit.prix }} €</strong>
+                    </td>
+                    <td>
+                        {% if produit.quantite_stock > 10 %}
+                            <span class="badge badge-success">{{ produit.quantite_stock }} unités</span>
+                        {% elif produit.quantite_stock > 0 %}
+                            <span style="background-color: #ffc107; color: black;" class="badge">{{ produit.quantite_stock }} unités</span>
+                        {% else %}
+                            <span class="badge badge-danger">Rupture</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if produit.disponible %}
+                            <span class="badge badge-success">✓ Disponible</span>
+                        {% else %}
+                            <span class="badge badge-danger">✗ Indisponible</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ produit.date_creation|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'monapplication:detail_produit' produit.pk %}" 
+                           style="background-color: #667eea; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 5px; display: inline-block;">
+                            Voir détails
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display: flex; justify-content: center; margin-top: 2rem; gap: 0.5rem;">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" style="padding: 0.5rem 1rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px;">« Première</a>
+            <a href="?page={{ page_obj.previous_page_number }}" style="padding: 0.5rem 1rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px;">‹ Précédente</a>
+        {% endif %}
+
+        <span style="padding: 0.5rem 1rem; background: #f8f9fa; border-radius: 5px;">
+            Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" style="padding: 0.5rem 1rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px;">Suivante ›</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" style="padding: 0.5rem 1rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px;">Dernière »</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div style="text-align: center; padding: 2rem; color: #6c757d;">
+        <h3>Aucun produit disponible</h3>
+        <p>Les produits seront bientôt ajoutés à notre catalogue.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

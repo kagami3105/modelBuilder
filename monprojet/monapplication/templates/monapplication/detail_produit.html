@@ -1,0 +1,101 @@
+{% extends 'monapplication/base.html' %}
+
+{% block title %}{{ produit.nom }} - Détails{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title">Détails du Produit</h1>
+        <a href="{% url 'monapplication:liste_produits' %}" 
+           style="color: #667eea; text-decoration: none;">← Retour à la liste</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+        <!-- Informations principales -->
+        <div>
+            <h2 style="color: #667eea; margin-bottom: 1rem;">{{ produit.nom }}</h2>
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                <h3 style="margin-bottom: 1rem; color: #495057;">Informations générales</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <strong>Catégorie:</strong><br>
+                        <span class="badge badge-primary">{{ produit.get_categorie_display }}</span>
+                    </div>
+                    
+                    <div>
+                        <strong>Prix:</strong><br>
+                        <span style="font-size: 1.2rem; font-weight: bold; color: #28a745;">
+                            {{ produit.prix }} €
+                        </span>
+                    </div>
+                    
+                    <div>
+                        <strong>Stock:</strong><br>
+                        {% if produit.quantite_stock > 10 %}
+                            <span class="badge badge-success">{{ produit.quantite_stock }} unités</span>
+                        {% elif produit.quantite_stock > 0 %}
+                            <span style="background-color: #ffc107; color: black;" class="badge">
+                                {{ produit.quantite_stock }} unités
+                            </span>
+                        {% else %}
+                            <span class="badge badge-danger">Rupture de stock</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div>
+                        <strong>Statut:</strong><br>
+                        {% if produit.disponible %}
+                            <span class="badge badge-success">✓ Disponible</span>
+                        {% else %}
+                            <span class="badge badge-danger">✗ Indisponible</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div>
+                        <strong>Poids:</strong><br>
+                        <span>{{ produit.poids }} kg</span>
+                    </div>
+                    
+                    <div>
+                        <strong>Date création:</strong><br>
+                        <span>{{ produit.date_creation|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informations supplémentaires -->
+        <div>
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                <h3 style="margin-bottom: 1rem; color: #495057;">Description</h3>
+                <p style="line-height: 1.6;">{{ produit.description|linebreaks }}</p>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                <h3 style="margin-bottom: 1rem; color: #495057;">Contact</h3>
+                <div style="display: grid; gap: 0.5rem;">
+                    <div>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:{{ produit.email_contact }}" style="color: #667eea;">
+                            {{ produit.email_contact }}
+                        </a>
+                    </div>
+                    {% if produit.site_web %}
+                    <div>
+                        <strong>Site web:</strong><br>
+                        <a href="{{ produit.site_web }}" target="_blank" style="color: #667eea;">
+                            {{ produit.site_web }}
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <strong>Dernière mise à jour:</strong><br>
+                        {{ produit.date_mise_a_jour|date:"d/m/Y H:i" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
